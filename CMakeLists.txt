@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.22)
+project(VahidAnalyzer VERSION 0.1.0)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(juce GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(juce)
+juce_add_plugin(VahidAnalyzer PRODUCT_NAME "Vahid Analyzer" COMPANY_NAME "Vahid"
+  PLUGIN_MANUFACTURER_CODE Vhid PLUGIN_CODE Vhan FORMATS VST3 VST3_CATEGORIES Fx Analyzer)
+target_sources(VahidAnalyzer PRIVATE Source/Plugin.cpp)
+target_compile_definitions(VahidAnalyzer PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(VahidAnalyzer PRIVATE juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
